@@ -1,0 +1,17 @@
+.cta-section {
+    padding: var(--spacing-xxl) 0;
+    background: radial-gradient(circle at center, #3C1053, var(--color-violet));
+    text-align: center;
+    color: white;
+}
+
+.cta-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-gold);
+}

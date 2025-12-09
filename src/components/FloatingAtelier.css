@@ -1,0 +1,130 @@
+.floating-atelier-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    /* Behind everything */
+    pointer-events: none;
+    /* Let clicks pass through */
+    overflow: hidden;
+    opacity: 0.4;
+    /* Subtle background */
+}
+
+.atelier-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+}
+
+/* Floating Animations */
+@keyframes floatBob {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+@keyframes floatDrift {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+    100% {
+        transform: translateX(50px) rotate(10deg);
+    }
+}
+
+.float-item {
+    position: absolute;
+    animation: floatBob 6s ease-in-out infinite;
+}
+
+/* Elements */
+.fabric-swatch-1 {
+    top: 15%;
+    left: 10%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, var(--color-gold) 0%, transparent 70%);
+    opacity: 0.1;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.needle-1 {
+    top: 40%;
+    right: 15%;
+    width: 2px;
+    height: 60px;
+    background-color: var(--color-gold);
+    transform: rotate(45deg);
+    opacity: 0.3;
+}
+
+.needle-1::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -2px;
+    width: 6px;
+    height: 10px;
+    border: 1px solid var(--color-gold);
+    border-radius: 50%;
+}
+
+.thread-line-1 {
+    top: 60%;
+    left: -5%;
+    width: 40%;
+    height: 2px;
+    border-bottom: 2px dashed var(--color-teal);
+    opacity: 0.2;
+    transform: rotate(-10deg);
+}
+
+.fabric-token-1 {
+    bottom: 20%;
+    right: 25%;
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--color-violet);
+    border-radius: 50px;
+    opacity: 0.15;
+    animation-delay: 1s;
+}
+
+.tape-measure-segment {
+    top: 80%;
+    left: 40%;
+    width: 100px;
+    height: 30px;
+    background: repeating-linear-gradient(90deg,
+            rgba(212, 175, 55, 0.2),
+            rgba(212, 175, 55, 0.2) 2px,
+            transparent 2px,
+            transparent 20px);
+    transform: rotate(15deg);
+    opacity: 0.3;
+}
+
+/* Media Query for Mobile - Reduce clutter */
+@media (max-width: 768px) {
+    .floating-atelier-container {
+        opacity: 0.2;
+    }
+
+    .thread-line-1,
+    .needle-1 {
+        display: none;
+    }
+}

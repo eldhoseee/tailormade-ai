@@ -1,0 +1,138 @@
+.demo-gallery {
+    padding: var(--spacing-xl) 0;
+    background-color: white;
+    text-align: center;
+}
+
+.section-subtitle {
+    margin-top: -1.5rem;
+    margin-bottom: var(--spacing-lg);
+    color: #777;
+    font-size: 1.1rem;
+}
+
+.demo-display {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.demo-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.demo-pill {
+    padding: 0.5rem 1.5rem;
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.demo-pill.active {
+    background: var(--color-violet);
+    color: white;
+    border-color: var(--color-violet);
+    transform: scale(1.05);
+}
+
+.demo-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.demo-card {
+    flex: 1;
+    max-width: 350px;
+}
+
+.demo-image-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background-color: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    color: #999;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+
+.cloth-bg {
+    background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+    border: 2px dashed #ccc;
+}
+
+.result-bg {
+    background: linear-gradient(135deg, #fdfbf7 0%, #fff 100%);
+    border: 1px solid var(--color-gold);
+}
+
+.result-bg::after {
+    content: '✨';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+}
+
+.demo-label {
+    margin-top: var(--spacing-xs);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-violet);
+}
+
+.demo-arrow {
+    font-size: 2rem;
+    color: var(--color-gold);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateX(0);
+    }
+
+    40% {
+        transform: translateX(5px);
+    }
+
+    60% {
+        transform: translateX(3px);
+    }
+}
+
+.demo-text {
+    font-style: italic;
+    color: #666;
+}
+
+@media (max-width: 600px) {
+    .demo-stage {
+        flex-direction: column;
+    }
+
+    .demo-arrow {
+        transform: rotate(90deg);
+        margin: var(--spacing-sm) 0;
+        animation: none;
+        /* simple arrow for mobile vertical layout */
+    }
+}
